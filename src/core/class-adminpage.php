@@ -204,8 +204,8 @@ abstract class AdminPage {
 	public function network_admin_menu() {
 		add_submenu_page(
 			'settings.php',
-			__( 'Console', 'expression-lab' ),
-			__( 'Console', 'expression-lab' ),
+			__( 'Expression Lab', 'expression-lab' ),
+			__( 'Expression Lab', 'expression-lab' ),
 			'manage_network_options',
 			'expressionlab',
 			array( $this, 'render' )
