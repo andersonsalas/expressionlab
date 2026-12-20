@@ -51,6 +51,21 @@ return array(
 	'php-version'             => null,
 	'patchers'                => array(
 		static function ( string $file_path, string $prefix, string $contents ): string {
+			// PHP-Scoper treats MaxMind\Db\Reader, InvalidDatabaseException and Metadata
+			// as internal symbols because phpstorm-stubs ships stubs for the optional PECL
+			// `maxminddb` extension. Force-prefix their imports inside maxmind-db/reader.
+			if ( str_contains( str_replace( '\\', '/', $file_path ), '/vendor/maxmind-db/reader/src/' ) ) {
+				$patched = preg_replace_callback(
+					'/^(\s*use\s+)\\\\?(MaxMind\\\\Db\\\\Reader(?:\\\\(?:InvalidDatabaseException|Metadata))?(?:\s+as\s+[A-Za-z_][A-Za-z0-9_]*)?;)$/m',
+					static fn( array $matches ): string => $matches[1] . $prefix . '\\' . $matches[2],
+					$contents
+				);
+
+				if ( is_string( $patched ) ) {
+					$contents = $patched;
+				}
+			}
+
 			return $contents;
 		},
 	),
