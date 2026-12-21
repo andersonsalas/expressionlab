@@ -164,4 +164,42 @@ class PhpExtensionTest extends WP_UnitTestCase {
 		$this->assertFalse( $this->engine->evaluate( "version_compare('1.0.0', '2.0.0', '>=')" )['result'] );
 		$this->assertTrue( $this->engine->evaluate( "version_compare(PHP_VERSION, '5.0.0', '>=')" )['result'] );
 	}
+
+	public function test_sort_locale_string_constant_and_functions() {
+		$extension = new PhpExtension();
+		$constants = $extension->get_constants();
+
+		$this->assertArrayHasKey( 'SORT_LOCALE_STRING', $constants );
+		$this->assertSame( 5, $constants['SORT_LOCALE_STRING']['value'] );
+		$this->assertSame( 5, $this->engine->evaluate( 'SORT_LOCALE_STRING' )['result'] );
+
+		$this->assertSame(
+			array( 'alpha', 'beta', 'gamma' ),
+			$this->engine->evaluate( "sort(['gamma', 'alpha', 'beta'], SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 'gamma', 'beta', 'alpha' ),
+			$this->engine->evaluate( "rsort(['alpha', 'gamma', 'beta'], SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 'b' => 'alpha', 'c' => 'beta', 'a' => 'gamma' ),
+			$this->engine->evaluate( "asort({'a': 'gamma', 'b': 'alpha', 'c': 'beta'}, SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 'a' => 'gamma', 'c' => 'beta', 'b' => 'alpha' ),
+			$this->engine->evaluate( "arsort({'b': 'alpha', 'a': 'gamma', 'c': 'beta'}, SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 'alpha' => 1, 'beta' => 2, 'gamma' => 3 ),
+			$this->engine->evaluate( "ksort({'gamma': 3, 'alpha': 1, 'beta': 2}, SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 'gamma' => 3, 'beta' => 2, 'alpha' => 1 ),
+			$this->engine->evaluate( "krsort({'alpha': 1, 'gamma': 3, 'beta': 2}, SORT_LOCALE_STRING)" )['result']
+		);
+		$this->assertSame(
+			array( 0 => 'alpha', 1 => 'beta' ),
+			$this->engine->evaluate( "unique(['alpha', 'beta', 'alpha'], SORT_LOCALE_STRING)" )['result']
+		);
+	}
 }
