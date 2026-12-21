@@ -36,7 +36,7 @@ $changelog_file     = $argv[5];
 $zip_file_path      = $argv[6];
 $release_notes_file = $argv[7] ?? '';
 $requires_wp        = $argv[8] ?? '6.4';
-$tested_wp          = $argv[9] ?? '7.1';
+$tested_wp          = $argv[9] ?? '7.2';
 $requires_php       = $argv[10] ?? '8.4';
 
 if ( stream_isatty( STDIN ) ) {

@@ -37,6 +37,17 @@ class PhpExtension implements ExtensionInterface {
 	private const SAFE_BACKTRACK_LIMIT = '25000';
 
 	/**
+	 * Numeric value of PHP's SORT_LOCALE_STRING flag (deprecated in PHP 8.6).
+	 *
+	 * Kept as a literal integer so the Expression Lab DSL retains the constant
+	 * without triggering E_DEPRECATED on PHP 8.6+.
+	 *
+	 * @since 1.0.1
+	 * @var int
+	 */
+	private const SORT_LOCALE_STRING_FLAG = 5;
+
+	/**
 	 * Whitelisted PHP INI configuration directives permitted for diagnostic inspection.
 	 *
 	 * @since 0.0.1
@@ -57,6 +68,174 @@ class PhpExtension implements ExtensionInterface {
 		'short_open_tag',
 		'pcre.backtrack_limit',
 	);
+
+	/**
+	 * Creates a locale-aware ICU Collator instance when ext-intl is available.
+	 *
+	 * @since 1.0.1
+	 * @internal
+	 *
+	 * @param bool $case_insensitive Whether comparisons should ignore letter case.
+	 * @return \Collator|null Collator instance, or null when ext-intl is unavailable.
+	 */
+	private function create_locale_collator( bool $case_insensitive = false ): ?\Collator {
+		if ( ! class_exists( \Collator::class ) ) {
+			return null;
+		}
+
+		$locale = 'en_US';
+		if ( function_exists( 'determine_locale' ) ) {
+			$locale = (string) determine_locale();
+		} elseif ( function_exists( 'get_locale' ) ) {
+			$locale = (string) get_locale();
+		}
+
+		$collator = \Collator::create( '' !== $locale ? $locale : 'root' );
+		if ( ! $collator instanceof \Collator ) {
+			$collator = \Collator::create( 'root' );
+		}
+
+		if ( $collator instanceof \Collator && $case_insensitive ) {
+			$collator->setStrength( \Collator::SECONDARY );
+		}
+
+		return $collator instanceof \Collator ? $collator : null;
+	}
+
+	/**
+	 * Checks whether the given sort flags request locale-based string comparison.
+	 *
+	 * @since 1.0.1
+	 * @internal
+	 *
+	 * @param int $flags Sort flags bitmask.
+	 * @return bool True when SORT_LOCALE_STRING is selected.
+	 */
+	private function is_locale_sort_flag( int $flags ): bool {
+		return self::SORT_LOCALE_STRING_FLAG === ( $flags & ~SORT_FLAG_CASE );
+	}
+
+	/**
+	 * Sorts a copy of an array, polyfilling SORT_LOCALE_STRING on PHP 8.6+.
+	 *
+	 * PHP 8.6 deprecated SORT_LOCALE_STRING in favor of ICU Collator. On PHP 8.6+
+	 * (or if the constant is removed), locale sorting uses Collator when ext-intl
+	 * is available, falling back to binary-safe string comparison otherwise.
+	 *
+	 * @since 1.0.1
+	 * @internal
+	 *
+	 * @param array  $items Input array to sort.
+	 * @param int    $flags Sort flags bitmask.
+	 * @param string $mode  Sorting function mode (sort, rsort, asort, arsort, ksort, krsort).
+	 * @return array Sorted copy of the input array.
+	 */
+	private function sort_array_with_flags( array $items, int $flags, string $mode ): array {
+		$sorted_array = $items;
+
+		if ( $this->is_locale_sort_flag( $flags ) && ( PHP_VERSION_ID >= 80600 || ! defined( 'SORT_LOCALE_STRING' ) ) ) {
+			$case_insensitive = (bool) ( $flags & SORT_FLAG_CASE );
+			$collator         = $this->create_locale_collator( $case_insensitive );
+
+			if ( $collator instanceof \Collator ) {
+				$comparator = static fn( $a, $b ): int => (int) $collator->compare( (string) $a, (string) $b );
+			} elseif ( $case_insensitive ) {
+				$comparator = static fn( $a, $b ): int => strcasecmp( (string) $a, (string) $b );
+			} else {
+				$comparator = static fn( $a, $b ): int => strcmp( (string) $a, (string) $b );
+			}
+
+			$reverse = static fn( $a, $b ): int => -$comparator( $a, $b );
+
+			switch ( $mode ) {
+				case 'rsort':
+					usort( $sorted_array, $reverse );
+					break;
+				case 'asort':
+					uasort( $sorted_array, $comparator );
+					break;
+				case 'arsort':
+					uasort( $sorted_array, $reverse );
+					break;
+				case 'ksort':
+					uksort( $sorted_array, $comparator );
+					break;
+				case 'krsort':
+					uksort( $sorted_array, $reverse );
+					break;
+				case 'sort':
+				default:
+					usort( $sorted_array, $comparator );
+					break;
+			}
+
+			return $sorted_array;
+		}
+
+		switch ( $mode ) {
+			case 'rsort':
+				rsort( $sorted_array, $flags );
+				break;
+			case 'asort':
+				asort( $sorted_array, $flags );
+				break;
+			case 'arsort':
+				arsort( $sorted_array, $flags );
+				break;
+			case 'ksort':
+				ksort( $sorted_array, $flags );
+				break;
+			case 'krsort':
+				krsort( $sorted_array, $flags );
+				break;
+			case 'sort':
+			default:
+				sort( $sorted_array, $flags );
+				break;
+		}
+
+		return $sorted_array;
+	}
+
+	/**
+	 * Removes duplicate values from an array, polyfilling SORT_LOCALE_STRING on PHP 8.6+.
+	 *
+	 * @since 1.0.1
+	 * @internal
+	 *
+	 * @param array $items Input array.
+	 * @param int   $flags Comparison flags bitmask.
+	 * @return array Filtered array preserving first-seen keys.
+	 */
+	private function unique_array_with_flags( array $items, int $flags ): array {
+		if ( $this->is_locale_sort_flag( $flags ) && ( PHP_VERSION_ID >= 80600 || ! defined( 'SORT_LOCALE_STRING' ) ) ) {
+			$case_insensitive = (bool) ( $flags & SORT_FLAG_CASE );
+			$collator         = $this->create_locale_collator( $case_insensitive );
+			$seen             = array();
+			$result           = array();
+
+			foreach ( $items as $key => $value ) {
+				$string_value = (string) $value;
+				if ( $collator instanceof \Collator ) {
+					$sort_key   = $collator->getSortKey( $string_value );
+					$dedupe_key = false !== $sort_key ? $sort_key : $string_value;
+				} elseif ( $case_insensitive ) {
+					$dedupe_key = strtolower( $string_value );
+				} else {
+					$dedupe_key = $string_value;
+				}
+
+				if ( ! array_key_exists( $dedupe_key, $seen ) ) {
+					$seen[ $dedupe_key ] = true;
+					$result[ $key ]      = $value;
+				}
+			}
+
+			return $result;
+		}
+
+		return array_unique( $items, $flags );
+	}
 
 	/**
 	 * Executes a PCRE operation with a constrained backtrack limit.
@@ -1464,7 +1643,17 @@ class PhpExtension implements ExtensionInterface {
 						'description' => 'Returns the filtered `array`.',
 					),
 				),
-				'callback' => ExpressionFunction::fromPhp( 'array_unique', 'unique' ),
+				'callback' => new ExpressionFunction(
+					'unique',
+					function ( ...$args ) {
+						// Compilation is not supported.
+					},
+					function ( $values, ...$args ) {
+						$items = array_shift( $args );
+						$flags = array_shift( $args ) ?? SORT_STRING;
+						return $this->unique_array_with_flags( $items, (int) $flags );
+					}
+				),
 			),
 			'column'                => array(
 				'docs'     => array(
@@ -1636,9 +1825,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						sort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'sort' );
 					}
 				),
 			),
@@ -1676,9 +1863,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						rsort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'rsort' );
 					}
 				),
 			),
@@ -1716,9 +1901,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						asort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'asort' );
 					}
 				),
 			),
@@ -1756,9 +1939,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						arsort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'arsort' );
 					}
 				),
 			),
@@ -1796,9 +1977,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						ksort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'ksort' );
 					}
 				),
 			),
@@ -1836,9 +2015,7 @@ class PhpExtension implements ExtensionInterface {
 					function ( $values, ...$args ) {
 						$array = array_shift( $args );
 						$flags = array_shift( $args ) ?? SORT_REGULAR;
-						$sorted_array = $array;
-						krsort( $sorted_array, $flags );
-						return $sorted_array;
+						return $this->sort_array_with_flags( $array, (int) $flags, 'krsort' );
 					}
 				),
 			),
@@ -3483,7 +3660,7 @@ class PhpExtension implements ExtensionInterface {
 					'summary' => 'Compare items as `string` values, based on the current locale',
 					'type'    => 'int',
 				),
-				'value' => SORT_LOCALE_STRING,
+				'value' => self::SORT_LOCALE_STRING_FLAG,
 			),
 			'SORT_NATURAL'                    => array(
 				'docs'  => array(

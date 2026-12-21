@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Expression Lab
  * Description: Expression Lab is a sandboxed diagnostics and data inspection environment for WordPress. It features a Domain-Specific Language for evaluating expressions and visualization capabilities.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Anderson Salas
  * Author URI: https://andersonsalas.com
  * Plugin URI: https://expressionlab.io
@@ -12,7 +12,7 @@
  * Domain Path: /languages
  * Requires at least: 6.4
  * Requires PHP: 8.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Network: true
  *
  * @package ExpressionLab
@@ -28,7 +28,7 @@ if ( ! defined( 'EXPRESSION_LAB_VERSION' ) ) {
 	 *
 	 * @var string
 	 */
-	define( 'EXPRESSION_LAB_VERSION', '1.0.0' );
+	define( 'EXPRESSION_LAB_VERSION', '1.0.1' );
 }
 
 if ( ! defined( 'EXPRESSION_LAB_PUBLIC_KEY' ) ) {
