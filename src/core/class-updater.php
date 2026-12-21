@@ -82,7 +82,7 @@ class Updater {
 	 *
 	 * @var string
 	 */
-	const DEFAULT_TESTED_WP = '7.1';
+	const DEFAULT_TESTED_WP = '7.2';
 
 	/**
 	 * Initializes update hooks.
