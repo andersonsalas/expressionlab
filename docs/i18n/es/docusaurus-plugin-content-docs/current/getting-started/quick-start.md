@@ -19,10 +19,9 @@ En el panel de WordPress, acceder a **Herramientas** > **Expression Lab** (o a *
 Si el plugin aún no ha sido configurado, el asistente se inicia de inmediato.
 
 <div className="desktop-window">
-  <img 
-    src="../../img/1.0.0/onboarding.png" 
-    alt="Asistente de configuración inicial de Expression Lab" 
-  />
+
+![Asistente de configuración inicial de Expression Lab](/img/1.0.0/onboarding.png)
+
 </div>
 
 ```mermaid
@@ -97,10 +96,9 @@ Al acceder a **Herramientas** > **Expression Lab**, se muestra la pantalla de de
 Expression Lab se inicia por defecto en un entorno de **notebooks tipo Jupyter**, además de incluir pestañas en modo **Scratchpad** y **Consola (REPL)** para distintos flujos de diagnóstico.
 
 <div className="desktop-window">
-  <img 
-    src="../../img/1.0.0/console.png" 
-    alt="Espacio de trabajo de Expression Lab" 
-  />
+
+![Espacio de trabajo de Expression Lab](/img/1.0.0/console.png)
+
 </div>
 
 ### 1. Celdas de notebook y editor

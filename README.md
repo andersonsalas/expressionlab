@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://expressionlab.io" target="_blank" rel="noopener noreferrer">
+  <a href="https://expressionlab.dev" target="_blank" rel="noopener noreferrer">
     <img src="assets/img/expressionlab-logo.svg" alt="Expression Lab Logo" width="108" height="108" style="display: block; margin: 0 auto;">
   </a>
 </p>
@@ -38,7 +38,7 @@ Expression Lab is built around four core security pillars to protect your WordPr
 * **Isolated UI & Auditability**: The notebook interface runs inside a sandboxed `iframe` with a `null` origin, and actions are recorded in a built-in audit log.
 
 > [!NOTE]
-> Expression Lab has not undergone a formal security audit by an independent third-party security firm. For details on the threat model and boundary limits, see the [Security Model documentation](https://docs.expressionlab.io/security/security-and-environment).
+> Expression Lab has not undergone a formal security audit by an independent third-party security firm. For details on the threat model and boundary limits, see the [Security Model documentation](https://expressionlab.dev/docs/security/security-and-environment).
 
 ---
 
@@ -118,7 +118,7 @@ prog[
 
 #### Pre-built ZIP Archive - Professional Edition (Recommended)
 
-Pre-built release packages compiled by the repository's CI/CD pipeline are distributed as `.zip` archives via [GitHub Releases](https://github.com/andersonsalas/expressionlab/releases/latest). These releases ship **Expression Lab Professional Edition** (governed by the [EULA](https://expressionlab.io/eula.html)) with bundled frontend assets and scoped dependencies, installable via **Plugins &rarr; Add New Plugin &rarr; Upload Plugin** in WordPress.
+Pre-built release packages compiled by the repository's CI/CD pipeline are distributed as `.zip` archives via [GitHub Releases](https://github.com/andersonsalas/expressionlab/releases/latest). These releases ship **Expression Lab Professional Edition** (governed by the [EULA](https://expressionlab.dev/eula.html)) with bundled frontend assets and scoped dependencies, installable via **Plugins &rarr; Add New Plugin &rarr; Upload Plugin** in WordPress.
 
 #### From Source - Community Edition (Development)
 
@@ -192,11 +192,11 @@ pnpm run docs:serve     # Preview built docs
 
 ## Documentation
 
-Full guides and API references are available at [docs.expressionlab.io](https://docs.expressionlab.io) ([Español](https://docs.expressionlab.io/es/)):
+Full guides and API references are available at [expressionlab.dev/docs](https://expressionlab.dev/docs) ([Español](https://expressionlab.dev/docs/es/)):
 
-* **Getting Started**: [Installation & Configuration](https://docs.expressionlab.io/getting-started/installation) &middot; [Basic Syntax](https://docs.expressionlab.io/getting-started/basic-syntax) &middot; [Scripting](https://docs.expressionlab.io/getting-started/scripting)
-* **API Reference**: [Database](https://docs.expressionlab.io/api-reference/database) &middot; [Options](https://docs.expressionlab.io/api-reference/options) &middot; [Cache](https://docs.expressionlab.io/api-reference/cache) &middot; [Network Sites](https://docs.expressionlab.io/api-reference/sites) &middot; [Users](https://docs.expressionlab.io/api-reference/users) &middot; [Posts](https://docs.expressionlab.io/api-reference/posts) &middot; [Media](https://docs.expressionlab.io/api-reference/media) &middot; [Files](https://docs.expressionlab.io/api-reference/files) &middot; [HTTP](https://docs.expressionlab.io/api-reference/http) &middot; [Console](https://docs.expressionlab.io/api-reference/console) &middot; [IP Lookup](https://docs.expressionlab.io/api-reference/ip-lookup) &middot; [Graph](https://docs.expressionlab.io/api-reference/graph)
-* **Security & Environment**: [Security Model](https://docs.expressionlab.io/security/security-and-environment)
+* **Getting Started**: [Installation & Configuration](https://expressionlab.dev/docs/getting-started/installation) &middot; [Basic Syntax](https://expressionlab.dev/docs/getting-started/basic-syntax) &middot; [Scripting](https://expressionlab.dev/docs/getting-started/scripting)
+* **API Reference**: [Database](https://expressionlab.dev/docs/api-reference/database) &middot; [Options](https://expressionlab.dev/docs/api-reference/options) &middot; [Cache](https://expressionlab.dev/docs/api-reference/cache) &middot; [Network Sites](https://expressionlab.dev/docs/api-reference/sites) &middot; [Users](https://expressionlab.dev/docs/api-reference/users) &middot; [Posts](https://expressionlab.dev/docs/api-reference/posts) &middot; [Media](https://expressionlab.dev/docs/api-reference/media) &middot; [Files](https://expressionlab.dev/docs/api-reference/files) &middot; [HTTP](https://expressionlab.dev/docs/api-reference/http) &middot; [Console](https://expressionlab.dev/docs/api-reference/console) &middot; [IP Lookup](https://expressionlab.dev/docs/api-reference/ip-lookup) &middot; [Graph](https://expressionlab.dev/docs/api-reference/graph)
+* **Security & Environment**: [Security Model](https://expressionlab.dev/docs/security/security-and-environment)
 
 ---
 
@@ -209,5 +209,5 @@ Full guides and API references are available at [docs.expressionlab.io](https://
 
 ## License
 
-* **Professional Edition**: The version distributed via [GitHub Releases](https://github.com/andersonsalas/expressionlab/releases/latest) and compiled by this repository's CI/CD pipeline is **proprietary software** and is governed by the [End-User License Agreement (EULA)](https://expressionlab.io/eula.html).
+* **Professional Edition**: The version distributed via [GitHub Releases](https://github.com/andersonsalas/expressionlab/releases/latest) and compiled by this repository's CI/CD pipeline is **proprietary software** and is governed by the [End-User License Agreement (EULA)](https://expressionlab.dev/eula.html).
 * **Community Edition**: The standalone base source code hosted in this repository is licensed under the [GNU General Public License v2.0 or later (GPL-2.0-or-later)](LICENSE).

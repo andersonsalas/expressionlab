@@ -9,10 +9,9 @@ sidebar_position: 1
 Save, organize, export, and re-run your favorite expressions, diagnostic routines, and database queries inside the console.
 
 <div className="desktop-window">
-  <img 
-    src="/img/snippetlibrary.png" 
-    alt="Expression Lab snippet library modal" 
-  />
+
+![Expression Lab snippet library modal](/img/snippetlibrary.png)
+
 </div>
 
 The Snippet Library modal contains the following key components:

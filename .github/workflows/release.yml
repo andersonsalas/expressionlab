@@ -1,14 +1,5 @@
 name: Release Plugin
 
-# Release workflow contract:
-#   * Triggered only by a tag vX.Y.Z on master; tag == plugin header == EXPRESSION_LAB_VERSION == package.json.
-#   * The Pro addon is fetched from the private R2 folder addons/vX.Y.Z/ (1:1, no fallback) and must report
-#     version X.Y.Z; Core webpack re-verifies its Ed25519 signatures with EXPRESSION_LAB_ADDON_PUBLIC_KEY.
-#   * Job `build` runs all third-party build tooling WITHOUT the update-signing key.
-#   * Job `sign-and-publish` (environment: release) signs with EXPRESSION_LAB_SIGNING_KEY without installing
-#     any npm/Composer dependency, verifies against EXPRESSION_LAB_PUBLIC_KEY, publishes the GitHub Release
-#     and (stable versions only) uploads update.json.
-
 on:
   push:
     tags:
@@ -335,10 +326,23 @@ jobs:
       - name: Verify manifest against EXPRESSION_LAB_PUBLIC_KEY (as installed sites will)
         run: EXPRESSION_LAB_BUILD=1 php bin/build-verify-manifest.php build/update.json "build/expressionlab-${RELEASE_VERSION}.zip" "$RELEASE_VERSION"
 
+      - name: Prepare canonical unversioned release archive (expressionlab.zip)
+        run: |
+          set -euo pipefail
+          VERSIONED_ZIP="build/expressionlab-${RELEASE_VERSION}.zip"
+          CANONICAL_ZIP="build/expressionlab.zip"
+          cp -- "$VERSIONED_ZIP" "$CANONICAL_ZIP"
+          cmp -s "$VERSIONED_ZIP" "$CANONICAL_ZIP" || { echo "::error::Canonical archive differs from versioned release ZIP."; exit 1; }
+          test -f "$VERSIONED_ZIP" && test -f "$CANONICAL_ZIP"
+          echo "Canonical archive ready: $(basename "$CANONICAL_ZIP") ($(sha256sum "$CANONICAL_ZIP" | awk '{print $1}'))"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
-          files: build/expressionlab-${{ needs.build.outputs.version }}.zip
+          files: |
+            build/expressionlab-${{ needs.build.outputs.version }}.zip
+            build/expressionlab.zip
+          fail_on_unmatched_files: true
           body_path: build/RELEASE_NOTES.md
           generate_release_notes: false
           prerelease: ${{ needs.build.outputs.prerelease == 'true' }}

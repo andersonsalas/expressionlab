@@ -78,28 +78,28 @@ Explore the documentation based on your workflow:
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Getting Started</h3>
       <p>Install the plugin, complete the onboarding security wizard, and configure your constants.</p>
-      <a href="./getting-started/installation">Installation</a> · <a href="./getting-started/quick-start">Quick Start Guide</a>
+      <div><a href="./getting-started/installation">Installation</a> · <a href="./getting-started/quick-start">Quick Start Guide</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Language &amp; Scripting</h3>
       <p>Master expressions, AST special forms, state bindings, closures, and collection transformations.</p>
-      <a href="./getting-started/basic-syntax">Basic Syntax</a> · <a href="./getting-started/scripting">Scripting Syntax</a>
+      <div><a href="./getting-started/basic-syntax">Basic Syntax</a> · <a href="./getting-started/scripting">Scripting Syntax</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>API Reference</h3>
       <p>Explore fluent query builders for Posts, Users, Database, Media, HTTP, Options, and Files.</p>
-      <a href="./api-reference/posts">Posts API</a> · <a href="./api-reference/database">Database API</a> · <a href="./api-reference/users">Users API</a>
+      <div><a href="./api-reference/posts">Posts API</a> · <a href="./api-reference/database">Database API</a> · <a href="./api-reference/users">Users API</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Security Architecture</h3>
       <p>Learn how Argon2id key derivation, Ed25519 signing, and sandbox boundaries safeguard your site.</p>
-      <a href="./security/security-and-environment">Security Model</a>
+      <div><a href="./security/security-and-environment">Security Model</a></div>
     </div>
   </div>
 </div>

@@ -126,16 +126,16 @@ onUnmounted(() => {
           </div>
           <div class="about-links">
             <a
-              href="https://expressionlab.io"
+              href="https://expressionlab.dev"
               target="_blank"
               rel="noopener noreferrer"
-              @click.prevent="handleOpenUrl('https://expressionlab.io')"
+              @click.prevent="handleOpenUrl('https://expressionlab.dev')"
             >{{ __('Website') }}</a>
             <a
-              href="https://docs.expressionlab.io"
+              href="https://expressionlab.dev/docs"
               target="_blank"
               rel="noopener noreferrer"
-              @click.prevent="handleOpenUrl('https://docs.expressionlab.io')"
+              @click.prevent="handleOpenUrl('https://expressionlab.dev/docs')"
             >{{ __('Docs') }}</a>
             <a
               href="https://github.com/andersonsalas/expressionlab"

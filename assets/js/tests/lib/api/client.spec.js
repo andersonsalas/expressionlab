@@ -436,9 +436,9 @@ describe('lib/api/client.js', () => {
       const origOpen = window.open;
       window.open = jest.fn();
 
-      handleOpenTab('https://expressionlab.io');
+      handleOpenTab('https://expressionlab.dev');
 
-      expect(window.open).toHaveBeenCalledWith('https://expressionlab.io', '_blank', 'noopener,noreferrer');
+      expect(window.open).toHaveBeenCalledWith('https://expressionlab.dev', '_blank', 'noopener,noreferrer');
 
       window.open = origOpen;
     });

@@ -836,10 +836,9 @@ Database.table_list()
 ```
 
 <div className="desktop-window">
-  <img 
-    src="/img/database-table-list.png" 
-    alt="Expression Lab table list" 
-  />
+
+![Expression Lab table list](/img/database-table-list.png)
+
 </div>
 
 <VegaLite spec={{

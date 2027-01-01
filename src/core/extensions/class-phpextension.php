@@ -1385,7 +1385,7 @@ class PhpExtension implements ExtensionInterface {
 					),
 					'see'         => array(
 						'https://www.php.net/manual/en/function.in-array.php',
-						'https://docs.expressionlab.io/getting-started/basic-syntax#membership-operators-in-not-in',
+						'https://expressionlab.dev/docs/getting-started/basic-syntax#membership-operators-in-not-in',
 					),
 					'return'      => array(
 						'type'        => 'bool',

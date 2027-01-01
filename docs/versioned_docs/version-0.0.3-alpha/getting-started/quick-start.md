@@ -19,10 +19,9 @@ Navigate to **Tools** > **Console** (or **Network Admin** > **Settings** > **Con
 If the plugin is not yet configured, the onboarding wizard will launch automatically.
 
 <div className="desktop-window">
-  <img 
-    src="/img/onboarding.png" 
-    alt="Expression Lab onboarding wizard" 
-  />
+
+![Expression Lab onboarding wizard](/img/onboarding.png)
+
 </div>
 
 ```mermaid
@@ -78,10 +77,9 @@ Access to the interactive console is restricted to the administrator whose ID ma
 Other users can see the plugin entry in the WordPress admin menu, but accessing the page will display an **Access Restricted** notice and prevent any console operations or evaluations.
 
 <div className="desktop-window">
-  <img 
-    src="/img/other-admin.png" 
-    alt="Expression Lab admin access restricted" 
-  />
+
+![Expression Lab admin access restricted](/img/other-admin.png)
+
 </div>
 
 ### Unlocking Your Session
@@ -89,10 +87,9 @@ Other users can see the plugin entry in the WordPress admin menu, but accessing 
 When accessing **Tools** > **Console**, you will be prompted with a lock screen:
 
 <div className="desktop-window">
-  <img 
-    src="/img/password.png" 
-    alt="Expression Lab unlock screen" 
-  />
+
+![Expression Lab unlock screen](/img/password.png)
+
 </div>
 
 1. Enter the passphrase you chose during the onboarding process.
@@ -106,10 +103,9 @@ When accessing **Tools** > **Console**, you will be prompted with a lock screen:
 The Expression Lab console provides an interactive development environment designed for real-time expression evaluation and data inspection.
 
 <div className="desktop-window">
-  <img 
-    src="/img/console.png" 
-    alt="Expression Lab console" 
-  />
+
+![Expression Lab console](/img/console.png)
+
 </div>
 
 ### 1. Editor and Expression Buffer
@@ -163,10 +159,9 @@ Press <kbd>Enter</kbd>. The result will appear in the output log:
 ```
 
 <div className="desktop-window">
-  <img 
-    src="/img/console-input.png" 
-    alt="Expression Lab console input" 
-  />
+
+![Expression Lab console input](/img/console-input.png)
+
 </div>
 
 That's it! You can now use the console to evaluate expressions and inspect your WordPress environment.

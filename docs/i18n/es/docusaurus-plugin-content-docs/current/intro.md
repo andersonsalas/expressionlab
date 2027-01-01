@@ -9,7 +9,7 @@ sidebar_position: 1
 
 **Expression Lab** es un entorno de diagnóstico e inspección de datos para WordPress. Proporciona un Lenguaje de Dominio Específico (DSL) declarativo basado en el componente Symfony Expression Language para consultar estructuras internas de WordPress, inspeccionar datos y automatizar flujos administrativos sin necesidad de escribir scripts PHP directos ni modificar archivos del sistema.
 
-**Expression Lab Community Edition** es software libre distribuido bajo la licencia [GNU General Public License v2.0 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/gpl-2.0.html). **Expression Lab Professional Edition** es software propietario regido por el [Acuerdo de Licencia de Usuario Final (EULA)](https://expressionlab.io/eula.html).
+**Expression Lab Community Edition** es software libre distribuido bajo la licencia [GNU General Public License v2.0 or later (GPL-2.0-or-later)](https://www.gnu.org/licenses/gpl-2.0.html). **Expression Lab Professional Edition** es software propietario regido por el [Acuerdo de Licencia de Usuario Final (EULA)](https://expressionlab.dev/eula.html).
 
 ---
 
@@ -78,28 +78,28 @@ Recorrido por la documentación según los requerimientos del entorno:
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Primeros pasos</h3>
       <p>Instalación del plugin, asistente de configuración inicial y definición de constantes requeridas.</p>
-      <a href="./getting-started/installation">Instalación</a> · <a href="./getting-started/quick-start">Inicio rápido</a>
+      <div><a href="./getting-started/installation">Instalación</a> · <a href="./getting-started/quick-start">Inicio rápido</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Lenguaje y scripting</h3>
       <p>Evaluación de expresiones, formas especiales del AST, variables de expresión, <em>closures</em> y transformaciones de colecciones.</p>
-      <a href="./getting-started/basic-syntax">Sintaxis básica</a> · <a href="./getting-started/scripting">Sintaxis de scripting</a>
+      <div><a href="./getting-started/basic-syntax">Sintaxis básica</a> · <a href="./getting-started/scripting">Sintaxis de scripting</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Referencia de la API</h3>
       <p>Constructores de consultas para publicaciones, usuarios, base de datos, medios, HTTP, opciones y archivos.</p>
-      <a href="./api-reference/posts">API de publicaciones</a> · <a href="./api-reference/database">API de base de datos</a> · <a href="./api-reference/users">API de usuarios</a>
+      <div><a href="./api-reference/posts">API de publicaciones</a> · <a href="./api-reference/database">API de base de datos</a> · <a href="./api-reference/users">API de usuarios</a></div>
     </div>
   </div>
   <div className="col col--6" style={{ marginBottom: '1rem' }}>
     <div className="card" style={{ height: '100%', padding: '1rem' }}>
       <h3>Arquitectura de seguridad</h3>
       <p>Derivación de claves Argon2id, firmas Ed25519 y restricciones del <em>sandbox</em> de ejecución.</p>
-      <a href="./security/security-and-environment">Seguridad</a>
+      <div><a href="./security/security-and-environment">Seguridad</a></div>
     </div>
   </div>
 </div>
