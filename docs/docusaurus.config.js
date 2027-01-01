@@ -32,9 +32,9 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://docs.expressionlab.io',
+  url: 'https://expressionlab.dev',
   // Set the /<baseUrl>/ pathname under which your site is served
-  baseUrl: '/',
+  baseUrl: '/docs/',
 
   // GitHub pages deployment config.
   organizationName: 'andersonsalas',
@@ -75,7 +75,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: '1.0.1',
+              label: '1.0.2',
               path: '',
               banner: 'none',
             },
@@ -150,12 +150,12 @@ const config = {
             label: 'Documentation',
           },
           {
-            href: 'https://expressionlab.io',
+            href: 'https://expressionlab.dev/',
             label: 'Website',
             position: 'left',
           },
           {
-            href: 'https://blog.expressionlab.io',
+            href: 'https://expressionlab.dev/blog/',
             label: 'Blog',
             position: 'left',
           },

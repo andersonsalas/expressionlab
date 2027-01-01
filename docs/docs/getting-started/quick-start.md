@@ -19,10 +19,9 @@ Navigate to **Tools** > **Expression Lab** (or **Network Admin** > **Settings** 
 If the plugin is not yet configured, the onboarding wizard will launch automatically.
 
 <div className="desktop-window">
-  <img 
-    src="/img/1.0.0/onboarding.png" 
-    alt="Expression Lab onboarding wizard" 
-  />
+
+![Expression Lab onboarding wizard](/img/1.0.0/onboarding.png)
+
 </div>
 
 ```mermaid
@@ -97,10 +96,9 @@ When accessing **Tools** > **Expression Lab**, you will be prompted with a lock 
 Expression Lab opens in a **Jupyter-like Notebook** workspace by default, while also supporting **Scratchpad** and **Console (REPL)** tabs for different diagnostic workflows.
 
 <div className="desktop-window">
-  <img 
-    src="/img/1.0.0/console.png" 
-    alt="Expression Lab workspace" 
-  />
+
+![Expression Lab workspace](/img/1.0.0/console.png)
+
 </div>
 
 ### 1. Notebook Cells & Editor

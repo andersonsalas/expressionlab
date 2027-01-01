@@ -48,6 +48,7 @@ class UpdaterTest extends WP_UnitTestCase {
 	}
 
 	public function test_get_manifest_url_returns_default_when_not_debug() {
+		$this->assertSame( 'https://updates.expressionlab.dev/update.json', Updater::MANIFEST_URL );
 		$this->assertSame( Updater::MANIFEST_URL, $this->updater->get_manifest_url() );
 	}
 
@@ -67,6 +68,7 @@ class UpdaterTest extends WP_UnitTestCase {
 	}
 
 	public function test_get_homepage_url_returns_defined_constant() {
+		$this->assertSame( 'https://expressionlab.dev', Updater::HOMEPAGE_URL );
 		$this->assertSame( EXPRESSION_LAB_HOMEPAGE_URL, $this->updater->get_homepage_url() );
 	}
 

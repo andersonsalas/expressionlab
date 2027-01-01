@@ -1,6 +1,6 @@
 /* stylelint-disable */
 
-@import 'https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&display=swap';
+@import 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@400;500;600;700&display=swap';
 
 :root {
   --ifm-color-primary: #3858e9;
@@ -546,7 +546,12 @@ html[data-theme='dark'] .installation-download-btn:hover {
 }
 
 .navbar__title {
-  font-family: 'Roboto Slab', Georgia, Cambria, 'Times New Roman', serif;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.navbar__link svg[class*='iconExternalLink'],
+.navbar-sidebar .menu__link svg[class*='iconExternalLink'] {
+  display: none !important;
 }
 
 .footer,
@@ -650,6 +655,10 @@ div[class*='docusaurus-mermaid-container'] > svg {
   box-shadow:
     14px 0 0 var(--ifm-color-emphasis-400),
     28px 0 0 var(--ifm-color-emphasis-400);
+}
+
+.desktop-window p {
+  margin: 0 !important;
 }
 
 .desktop-window img {

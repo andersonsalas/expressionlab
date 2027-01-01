@@ -24,8 +24,8 @@ msgstr "Expression Lab"
 
 #. Plugin URI of the plugin
 #: expressionlab.php
-msgid "https://expressionlab.io"
-msgstr "https://expressionlab.io"
+msgid "https://expressionlab.dev"
+msgstr "https://expressionlab.dev"
 
 #. Description of the plugin
 #: expressionlab.php

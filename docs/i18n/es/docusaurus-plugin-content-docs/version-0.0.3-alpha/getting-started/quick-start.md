@@ -19,10 +19,9 @@ En el panel de WordPress, acceder a **Herramientas** > **Consola** (o a **Admini
 Si el plugin aún no ha sido configurado, el asistente se inicia de inmediato.
 
 <div className="desktop-window">
-  <img 
-    src="../../img/onboarding.png" 
-    alt="Asistente de configuración inicial de Expression Lab" 
-  />
+
+![Asistente de configuración inicial de Expression Lab](/img/onboarding.png)
+
 </div>
 
 ```mermaid
@@ -78,10 +77,9 @@ El acceso a la consola interactiva queda restringido al administrador cuyo ID co
 Cualquier otro usuario administrador que intente acceder verá una pantalla de aviso de **Acceso Restringido** y no podrá ejecutar expresiones ni consultar datos:
 
 <div className="desktop-window">
-  <img 
-    src="../../img/other-admin.png" 
-    alt="Acceso restringido a Expression Lab" 
-  />
+
+![Acceso restringido a Expression Lab](/img/other-admin.png)
+
 </div>
 
 ### Desbloqueo de la sesión
@@ -89,10 +87,9 @@ Cualquier otro usuario administrador que intente acceder verá una pantalla de a
 Al acceder a **Herramientas** > **Consola**, se muestra la pantalla de desbloqueo:
 
 <div className="desktop-window">
-  <img 
-    src="../../img/password.png" 
-    alt="Pantalla de desbloqueo de Expression Lab" 
-  />
+
+![Pantalla de desbloqueo de Expression Lab](/img/password.png)
+
 </div>
 
 1. Introducir la contraseña definida durante la configuración inicial.
@@ -106,10 +103,9 @@ Al acceder a **Herramientas** > **Consola**, se muestra la pantalla de desbloque
 La consola de Expression Lab ofrece un entorno interactivo optimizado para la evaluación de expresiones y la inspección de datos en tiempo real.
 
 <div className="desktop-window">
-  <img 
-    src="../../img/console.png" 
-    alt="Consola de Expression Lab" 
-  />
+
+![Consola de Expression Lab](/img/console.png)
+
 </div>
 
 ### 1. Editor y búfer de expresiones
@@ -163,10 +159,9 @@ Pulsar <kbd>Enter</kbd>. El resultado se mostrará en el panel de salida:
 ```
 
 <div className="desktop-window">
-  <img 
-    src="../../img/console-input.png" 
-    alt="Entrada en la consola de Expression Lab" 
-  />
+
+![Entrada en la consola de Expression Lab](/img/console-input.png)
+
 </div>
 
 A partir de este punto, la consola queda disponible para evaluar expresiones complejas e inspeccionar las estructuras internas de WordPress.
